@@ -91,15 +91,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 18px 28p
             <stop offset="100%" stop-color="#f8fafc"/>
           </linearGradient>
         </defs>
-        <!-- Left gold loop + N peak -->
         <path d="M 88 24 C 36 24, 18 98, 76 102 C 108 104, 134 84, 160 62" fill="none" stroke="url(#goldGrad1)" stroke-width="11" stroke-linecap="round"/>
         <path d="M 66 86 L 66 42 L 96 72 L 122 52" fill="none" stroke="url(#goldGrad1)" stroke-width="9" stroke-linejoin="miter" stroke-linecap="round"/>
-        <!-- Right gold loop -->
         <path d="M 160 62 C 186 40, 212 22, 244 24 C 302 28, 284 102, 232 102 C 204 102, 182 88, 164 70" fill="none" stroke="url(#goldGrad1)" stroke-width="11" stroke-linecap="round"/>
-        <!-- Silver crossing ribbon & V -->
         <path d="M 46 42 C 74 16, 118 24, 160 62 C 202 100, 246 108, 274 82" fill="none" stroke="url(#silverGrad1)" stroke-width="11" stroke-linecap="round"/>
         <path d="M 186 46 L 218 84 L 254 40" fill="none" stroke="url(#silverGrad1)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Sparkle highlights -->
         <circle cx="256" cy="30" r="3.5" fill="#fff7d6"/>
         <circle cx="84" cy="96" r="3" fill="#fff7d6"/>
       </svg>
@@ -372,4 +368,8 @@ function normalizeSpokenNumbers(raw){
     [/\b(thousand|వెయ్యి|ఒక\s*వెయ్యి)\b/g,' 1000 ']
   ];
   for(const [re,rep] of wordNums) s=s.replace(re,rep);
-  return
+  return s.replace(/\s+/g,' ').trim();
+}
+
+function numberNear(text,patterns){
+  for(const re of patterns){const m=text.match(re);if(m){const n=Number(m[1]);if(Numb
