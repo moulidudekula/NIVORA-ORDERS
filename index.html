@@ -11,10 +11,7 @@
 header{background:linear-gradient(135deg,#090d16 0%,#172554 55%,#1d4ed8 100%);color:white;padding:20px 18px 24px;border-bottom:1px solid rgba(255,255,255,.12)}
 .wrap{max-width:820px;margin:auto}
 .header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand-group{display:flex;align-items:center;gap:14px;min-width:0}
-.nivora-logo-badge{width:76px;height:52px;border-radius:12px;background:#05070c;border:1px solid rgba(245,197,99,.45);display:flex;align-items:center;justify-content:center;padding:4px 6px;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.nivora-logo-badge svg{width:100%;height:100%;display:block}
-header .brand{font-size:13px;letter-spacing:2.4px;font-weight:800;color:#f8d486}
+header .brand{font-size:13px;letter-spacing:2.4px;font-weight:800;color:#dbeafe}
 header h1{margin:4px 0 3px;font-size:26px;line-height:1.15}header p{margin:0;color:#dbeafe;font-size:13px}
 .logout-btn{background:rgba(255,255,255,.16);color:white;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:9px 13px;font:700 13px system-ui;cursor:pointer;white-space:nowrap}
 main{padding:18px;max-width:820px;margin:auto}
@@ -60,13 +57,9 @@ audio{width:100%;margin-top:8px;height:38px}
 .hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:24px}
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at top,#172554,#090d16 70%)}
 .login-box{width:100%;max-width:420px;background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
-.login-logo-banner{background:#05070c;border-radius:14px;padding:14px 12px 10px;text-align:center;margin-bottom:14px;border:1px solid rgba(245,197,99,.4)}
-.login-logo-banner svg{width:190px;max-width:100%;height:auto;display:block;margin:0 auto}
-.login-tagline{color:#f5d58e;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;margin-bottom:4px;font-weight:600}
-.login-brand-word{color:#f6cf78;font-size:17px;letter-spacing:6px;font-weight:700;margin-top:4px;font-family:Georgia,serif}
 .login-err{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 18px 28px}
-@media(max-width:520px){.row{grid-template-columns:1fr}header h1{font-size:21px}.nivora-logo-badge{width:64px;height:44px}.panel{padding:15px}}
+@media(max-width:520px){.row{grid-template-columns:1fr}header h1{font-size:21px}.panel{padding:15px}}
 </style>
 </head>
 <body>
@@ -74,35 +67,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 18px 28p
 <!-- LOG IN VIEW -->
 <div id="loginView" class="login-wrap">
   <div class="login-box">
-    <div class="login-logo-banner">
-      <div class="login-tagline">Light, Grace, Wonder.</div>
-      <svg viewBox="0 0 320 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NIVORA Logo">
-        <defs>
-          <linearGradient id="goldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fff1b8"/>
-            <stop offset="35%" stop-color="#eab344"/>
-            <stop offset="70%" stop-color="#b67916"/>
-            <stop offset="100%" stop-color="#ffe28a"/>
-          </linearGradient>
-          <linearGradient id="silverGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="45%" stop-color="#cbd5e1"/>
-            <stop offset="80%" stop-color="#64748b"/>
-            <stop offset="100%" stop-color="#f8fafc"/>
-          </linearGradient>
-        </defs>
-        <path d="M 88 24 C 36 24, 18 98, 76 102 C 108 104, 134 84, 160 62" fill="none" stroke="url(#goldGrad1)" stroke-width="11" stroke-linecap="round"/>
-        <path d="M 66 86 L 66 42 L 96 72 L 122 52" fill="none" stroke="url(#goldGrad1)" stroke-width="9" stroke-linejoin="miter" stroke-linecap="round"/>
-        <path d="M 160 62 C 186 40, 212 22, 244 24 C 302 28, 284 102, 232 102 C 204 102, 182 88, 164 70" fill="none" stroke="url(#goldGrad1)" stroke-width="11" stroke-linecap="round"/>
-        <path d="M 46 42 C 74 16, 118 24, 160 62 C 202 100, 246 108, 274 82" fill="none" stroke="url(#silverGrad1)" stroke-width="11" stroke-linecap="round"/>
-        <path d="M 186 46 L 218 84 L 254 40" fill="none" stroke="url(#silverGrad1)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="256" cy="30" r="3.5" fill="#fff7d6"/>
-        <circle cx="84" cy="96" r="3" fill="#fff7d6"/>
-      </svg>
-      <div class="login-brand-word">NIVORA</div>
-    </div>
-
-    <h2 style="margin-top:4px">Log in</h2>
+    <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#1d4ed8;margin-bottom:4px">NIVORA ORDERS</div>
+    <h2 style="margin-top:0">Log in</h2>
     <p class="hint">Sign in to access NIVORA ORDERS.</p>
     <form id="loginForm">
       <label for="emailInput">Email</label>
@@ -119,36 +85,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 18px 28p
 <div id="appView" class="hidden">
 <header><div class="wrap">
 <div class="header-row">
-  <div class="brand-group">
-    <div class="nivora-logo-badge" title="NIVORA — Light, Grace, Wonder.">
-      <svg viewBox="0 0 320 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NIVORA Logo">
-        <defs>
-          <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fff1b8"/>
-            <stop offset="35%" stop-color="#eab344"/>
-            <stop offset="70%" stop-color="#b67916"/>
-            <stop offset="100%" stop-color="#ffe28a"/>
-          </linearGradient>
-          <linearGradient id="silverGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="45%" stop-color="#cbd5e1"/>
-            <stop offset="80%" stop-color="#64748b"/>
-            <stop offset="100%" stop-color="#f8fafc"/>
-          </linearGradient>
-        </defs>
-        <path d="M 88 20 C 36 20, 18 90, 76 94 C 108 96, 134 78, 160 56" fill="none" stroke="url(#goldGrad2)" stroke-width="11" stroke-linecap="round"/>
-        <path d="M 66 80 L 66 38 L 96 66 L 122 48" fill="none" stroke="url(#goldGrad2)" stroke-width="9" stroke-linecap="round"/>
-        <path d="M 160 56 C 186 36, 212 18, 244 20 C 302 24, 284 94, 232 94 C 204 94, 182 80, 164 64" fill="none" stroke="url(#goldGrad2)" stroke-width="11" stroke-linecap="round"/>
-        <path d="M 46 38 C 74 12, 118 20, 160 56 C 202 92, 246 100, 274 74" fill="none" stroke="url(#silverGrad2)" stroke-width="11" stroke-linecap="round"/>
-        <path d="M 186 42 L 218 78 L 254 36" fill="none" stroke="url(#silverGrad2)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="160" y="126" text-anchor="middle" fill="#f6cf78" font-family="Georgia,serif" font-size="25" font-weight="bold" letter-spacing="10">NIVORA</text>
-      </svg>
-    </div>
-    <div>
-      <div class="brand">NIVORA ORDERS</div>
-      <h1>Voice to Business</h1>
-      <p>Speak or upload WhatsApp voice note · Verify extraction · Manage customers &amp; orders.</p>
-    </div>
+  <div>
+    <div class="brand">NIVORA ORDERS</div>
+    <h1>Voice to Business</h1>
+    <p>Speak or upload WhatsApp voice note · Verify extraction · Manage customers &amp; orders.</p>
   </div>
   <button type="button" class="logout-btn" onclick="logoutUser()">Log out</button>
 </div>
@@ -276,100 +216,3 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 18px 28p
     <div class="row">
       <div><label>Customer Name</label><input id="newCustName" placeholder="Customer full name"></div>
       <div><label>Phone / WhatsApp</label><input id="newCustPhone" type="tel" placeholder="Mobile number"></div>
-    </div>
-    <button type="button" class="secondary" style="margin-top:10px" onclick="addCustomerManual()">＋ Add Customer</button>
-    <div id="customersList" style="margin-top:14px"></div>
-  </div>
-</section>
-</main>
-
-<footer>NIVORA ORDERS · Data stays in this browser on this device.</footer>
-</div>
-
-<script>
-let recognition=null, listening=false, editingOrderId=null, uploadedVoiceMeta=null;
-const $=id=>document.getElementById(id);
-
-function showPage(page){
-  $('newPage').classList.toggle('hidden',page!=='new');
-  $('historyPage').classList.toggle('hidden',page!=='history');
-  $('customersPage').classList.toggle('hidden',page!=='customers');
-  $('newTab').classList.toggle('active',page==='new');
-  $('historyTab').classList.toggle('active',page==='history');
-  $('customersTab').classList.toggle('active',page==='customers');
-  if(page==='history'){editingOrderId=null;renderOrders();}
-  if(page==='customers'){renderCustomers();}
-}
-
-function toggleRecording(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){
-    $('micStatus').textContent='Speech recognition not available';
-    $('micHelp').textContent='Try Chrome on Android, or use keyboard mic / type.';
-    return;
-  }
-  if(listening){recognition.stop();return;}
-  recognition=new SR();
-  recognition.lang='te-IN';
-  recognition.continuous=true;
-  recognition.interimResults=true;
-  recognition.onstart=()=>{listening=true;$('micBtn').classList.add('listening');$('micStatus').textContent='Listening…';};
-  recognition.onresult=e=>{
-    let text='';
-    for(let i=0;i<e.results.length;i++) text+=e.results[i][0].transcript+' ';
-    $('spoken').value=text.trim();
-  };
-  recognition.onerror=e=>{listening=false;$('micBtn').classList.remove('listening');$('micStatus').textContent='Mic issue: '+e.error+' — you can type instead.';};
-  recognition.onend=()=>{listening=false;$('micBtn').classList.remove('listening');$('micStatus').textContent='Recording stopped';};
-  recognition.start();
-}
-
-$('waAudioInput').addEventListener('change', (e)=>{
-  const file=e.target.files && e.target.files[0];
-  if(!file){uploadedVoiceMeta=null;$('waAudioInfo').classList.add('hidden');$('waAudioPlayer').classList.add('hidden');return;}
-  const url=URL.createObjectURL(file);
-  const kb=(file.size/1024).toFixed(1);
-  uploadedVoiceMeta={fileName:file.name,sizeKB:kb,type:file.type||'audio/*'};
-  $('waAudioInfo').textContent=`Attached WhatsApp Voice Note: ${file.name} (${kb} KB)`;
-  $('waAudioInfo').classList.remove('hidden');
-  $('waAudioPlayer').src=url;
-  $('waAudioPlayer').classList.remove('hidden');
-  if(!$('customerName').value.trim()){
-    const baseName=file.name.replace(/\.[^/.]+$/,'').replace(/[_-]+/g,' ').trim();
-    if(baseName && !/^ptt|^audio|^whatsapp/i.test(baseName)) $('customerName').value=baseName;
-  }
-});
-
-function normalizeSpokenNumbers(raw){
-  let s=' '+raw.toLowerCase()+' ';
-  const wordNums=[
-    [/\b(one|ఒక|ఒకటి)\b/g,' 1 '],
-    [/\b(two|రెండు)\b/g,' 2 '],
-    [/\b(three|మూడు)\b/g,' 3 '],
-    [/\b(four|నాలుగు)\b/g,' 4 '],
-    [/\b(five|ఐదు|అయిదు)\b/g,' 5 '],
-    [/\b(six|ఆరు)\b/g,' 6 '],
-    [/\b(seven|ఏడు)\b/g,' 7 '],
-    [/\b(eight|ఎనిమిది)\b/g,' 8 '],
-    [/\b(nine|తొమ్మిది)\b/g,' 9 '],
-    [/\b(ten|పది)\b/g,' 10 '],
-    [/\b(twelve|పన్నెండు)\b/g,' 12 '],
-    [/\b(fifteen|పదిహేను)\b/g,' 15 '],
-    [/\b(twenty|ఇరవై)\b/g,' 20 '],
-    [/\b(twenty\s*five|ఇరవై\s*ఐదు)\b/g,' 25 '],
-    [/\b(thirty|ముప్పై)\b/g,' 30 '],
-    [/\b(forty|నలభై)\b/g,' 40 '],
-    [/\b(fifty|యాభై)\b/g,' 50 '],
-    [/\b(hundred|వంద|నూరు)\b/g,' 100 '],
-    [/\b(two\s*hundred|రెండు\s*వందలు|రెండు\s*వందల)\b/g,' 200 '],
-    [/\b(two\s*fifty|రెండు\s*వందల\s*యాభై)\b/g,' 250 '],
-    [/\b(three\s*hundred|మూడు\s*వందలు|మూడు\s*వందల)\b/g,' 300 '],
-    [/\b(five\s*hundred|ఐదు\s*వందలు|ఐదు\s*వందల)\b/g,' 500 '],
-    [/\b(thousand|వెయ్యి|ఒక\s*వెయ్యి)\b/g,' 1000 ']
-  ];
-  for(const [re,rep] of wordNums) s=s.replace(re,rep);
-  return s.replace(/\s+/g,' ').trim();
-}
-
-function numberNear(text,patterns){
-  for(const re of patterns){const m=text.match(re);if(m){const n=Number(m[1]);if(Numb
