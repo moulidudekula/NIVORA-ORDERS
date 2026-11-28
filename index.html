@@ -373,7 +373,3 @@ function normalizeSpokenNumbers(raw){
   ];
   for(const [re,rep] of wordNums) s=s.replace(re,rep);
   return
-  } catch (err) {
-    loginError.textContent = "Login failed: " + (err && err.code ? err.code : "Invalid email or password.");
-    loginError.classList.remove("hidden");
-  }
