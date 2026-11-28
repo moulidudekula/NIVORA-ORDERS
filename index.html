@@ -372,4 +372,8 @@ function normalizeSpokenNumbers(raw){
     [/\b(thousand|వెయ్యి|ఒక\s*వెయ్యి)\b/g,' 1000 ']
   ];
   for(const [re,rep] of wordNums) s=s.replace(re,rep);
-  return 
+  return
+  } catch (err) {
+    loginError.textContent = "Login failed: " + (err && err.code ? err.code : "Invalid email or password.");
+    loginError.classList.remove("hidden");
+  }
