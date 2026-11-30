@@ -9,16 +9,16 @@
 :root{--navy:#172554;--blue:#2563eb;--bg:#f4f7fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--amber:#b45309;--red:#b91c1c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(135deg,#090d16 0%,#172554 55%,#1d4ed8 100%);color:white;padding:20px 18px 24px;border-bottom:1px solid rgba(255,255,255,.12)}
+header{background:linear-gradient(135deg,#090d16 0%,#172554 55%,#1d4ed8 100%);color:white;padding:20px 18px 24px}
 .wrap{max-width:820px;margin:auto}
 header .brand{font-size:13px;letter-spacing:2.4px;font-weight:800;color:#dbeafe}
 header h1{margin:4px 0 3px;font-size:26px;line-height:1.15}
 header p{margin:0;color:#dbeafe;font-size:13px}
 main{padding:18px;max-width:820px;margin:auto}
 .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 14px;font-weight:700;color:var(--muted);flex:1;min-width:110px}
+.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 14px;font-weight:700;color:var(--muted);flex:1;min-width:110px;cursor:pointer}
 .tab.active{background:var(--navy);color:white;border-color:var(--navy)}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #0f172a08}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(15,23,42,.04)}
 h2{font-size:19px;margin:0 0 5px}
 .hint{color:var(--muted);font-size:13px;margin:0 0 14px}
 label{display:block;font-weight:700;font-size:13px;margin:11px 0 5px}
@@ -32,8 +32,7 @@ button{border:0;border-radius:12px;padding:12px 14px;font:700 14px system-ui;cur
 .cancel-btn{background:#f1f5f9;color:#334155}
 .record{background:#eff6ff;border:1px dashed #93c5fd;border-radius:15px;padding:15px;text-align:center}
 .mic{width:62px;height:62px;border-radius:50%;background:var(--blue);color:white;font-size:26px;display:block;margin:0 auto 8px}
-.mic.listening{background:#dc2626;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 10px #fecaca}}
+.mic.listening{background:#dc2626}
 .wa-box{background:#f0fdf4;border:1px dashed #86efac;border-radius:14px;padding:13px;margin-top:12px}
 .wa-meta{font-size:12px;color:#166534;margin-top:6px;word-break:break-all}
 audio{width:100%;margin-top:8px;height:38px}
@@ -79,7 +78,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 18px 28p
 <section id="newPage">
   <div class="panel">
     <h2>1. Record, upload WhatsApp voice note, or type</h2>
-    <p class="hint">తెలుగు లేదా Englishలో మాట్లాడండి, WhatsApp audio file అప్‌లోడ్ చేయండి, లేదా keyboard mic / type వాడండి.</p>
+    <p class="hint">Speak or type order details in Telugu or English, or attach a WhatsApp audio file.</p>
 
     <div class="record">
       <button type="button" class="mic" id="micBtn" onclick="toggleRecording()" aria-label="Start recording">🎙</button>
@@ -106,14 +105,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 18px 28p
     </div>
 
     <label for="spoken">Recognised words / Order details</label>
-    <textarea id="spoken" placeholder="ఉదా: రమేష్ 5 టీ షర్ట్స్ కావాలి. 2 రెడ్, 3 వైట్. సైజ్ L. ఒక్కొక్కటి 250 రూపాయలు. డెలివరీ రేపు."></textarea>
+    <textarea id="spoken" placeholder="e.g. Ramesh 5 t-shirts, 2 red 3 white, size L, 250 each, delivery tomorrow"></textarea>
 
     <button type="button" class="primary" onclick="makePreview()">Run Verified AI Extraction</button>
   </div>
 
   <div class="panel hidden" id="previewPanel">
     <h2>2. Verified AI Extraction &amp; Review</h2>
-    <p class="hint">Extracted వివరాలను చెక్ చేసి, వెరిఫై చేసిన తర్వాతే సేవ్ చేయండి.</p>
+    <p class="hint">Check extracted details and verify before saving.</p>
 
     <div class="row">
       <div><label>Customer Name</label><input id="vCustomer" placeholder="Customer name"></div>
@@ -197,25 +196,25 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 18px 28p
 <footer>NIVORA ORDERS · Data stays in this browser on this device.</footer>
 
 <script>
-let recognition = null, listening = false, editingOrderId = null, uploadedVoiceMeta = null;
-const $ = id => document.getElementById(id);
+var recognition = null, listening = false, editingOrderId = null, uploadedVoiceMeta = null;
+function byId(id) { return document.getElementById(id); }
 
 function showPage(page) {
-  $("newPage").classList.toggle("hidden", page !== "new");
-  $("historyPage").classList.toggle("hidden", page !== "history");
-  $("customersPage").classList.toggle("hidden", page !== "customers");
-  $("newTab").classList.toggle("active", page === "new");
-  $("historyTab").classList.toggle("active", page === "history");
-  $("customersTab").classList.toggle("active", page === "customers");
+  byId("newPage").classList.toggle("hidden", page !== "new");
+  byId("historyPage").classList.toggle("hidden", page !== "history");
+  byId("customersPage").classList.toggle("hidden", page !== "customers");
+  byId("newTab").classList.toggle("active", page === "new");
+  byId("historyTab").classList.toggle("active", page === "history");
+  byId("customersTab").classList.toggle("active", page === "customers");
   if (page === "history") { editingOrderId = null; renderOrders(); }
   if (page === "customers") { renderCustomers(); }
 }
 
 function toggleRecording() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) {
-    $("micStatus").textContent = "Speech recognition not available";
-    $("micHelp").textContent = "Try Chrome on Android, or use keyboard mic / type.";
+    byId("micStatus").textContent = "Speech recognition not available";
+    byId("micHelp").textContent = "Try Chrome on Android, or use keyboard mic / type.";
     return;
   }
   if (listening && recognition) { recognition.stop(); return; }
@@ -223,173 +222,116 @@ function toggleRecording() {
   recognition.lang = "te-IN";
   recognition.continuous = true;
   recognition.interimResults = true;
-  recognition.onstart = () => { listening = true; $("micBtn").classList.add("listening"); $("micStatus").textContent = "Listening…"; };
-  recognition.onresult = e => {
-    let text = "";
-    for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript + " ";
-    $("spoken").value = text.trim();
+  recognition.onstart = function () { listening = true; byId("micBtn").classList.add("listening"); byId("micStatus").textContent = "Listening..."; };
+  recognition.onresult = function (e) {
+    var text = "";
+    for (var i = 0; i < e.results.length; i++) text += e.results[i][0].transcript + " ";
+    byId("spoken").value = text.trim();
   };
-  recognition.onerror = e => { listening = false; $("micBtn").classList.remove("listening"); $("micStatus").textContent = "Mic issue: " + e.error + " — you can type instead."; };
-  recognition.onend = () => { listening = false; $("micBtn").classList.remove("listening"); $("micStatus").textContent = "Recording stopped"; };
+  recognition.onerror = function (e) { listening = false; byId("micBtn").classList.remove("listening"); byId("micStatus").textContent = "Mic issue: " + e.error + " - type instead."; };
+  recognition.onend = function () { listening = false; byId("micBtn").classList.remove("listening"); byId("micStatus").textContent = "Recording stopped"; };
   recognition.start();
 }
 
-$("waAudioInput").addEventListener("change", e => {
-  const file = e.target.files && e.target.files[0];
-  if (!file) { uploadedVoiceMeta = null; $("waAudioInfo").classList.add("hidden"); $("waAudioPlayer").classList.add("hidden"); return; }
-  const url = URL.createObjectURL(file);
-  const kb = (file.size / 1024).toFixed(1);
+byId("waAudioInput").addEventListener("change", function (e) {
+  var file = e.target.files && e.target.files[0];
+  if (!file) { uploadedVoiceMeta = null; byId("waAudioInfo").classList.add("hidden"); byId("waAudioPlayer").classList.add("hidden"); return; }
+  var url = URL.createObjectURL(file);
+  var kb = (file.size / 1024).toFixed(1);
   uploadedVoiceMeta = { fileName: file.name, sizeKB: kb, type: file.type || "audio/*" };
-  $("waAudioInfo").textContent = "Attached WhatsApp Voice Note: " + file.name + " (" + kb + " KB)";
-  $("waAudioInfo").classList.remove("hidden");
-  $("waAudioPlayer").src = url;
-  $("waAudioPlayer").classList.remove("hidden");
-  if (!$("customerName").value.trim()) {
-    const baseName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
-    if (baseName && !/^ptt|^audio|^whatsapp/i.test(baseName)) $("customerName").value = baseName;
+  byId("waAudioInfo").textContent = "Attached WhatsApp Voice Note: " + file.name + " (" + kb + " KB)";
+  byId("waAudioInfo").classList.remove("hidden");
+  byId("waAudioPlayer").src = url;
+  byId("waAudioPlayer").classList.remove("hidden");
+  if (!byId("customerName").value.trim()) {
+    var baseName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
+    if (baseName && !/^(ptt|audio|whatsapp)/i.test(baseName)) byId("customerName").value = baseName;
   }
 });
 
-function normalizeSpokenNumbers(raw) {
-  let s = " " + raw.toLowerCase() + " ";
-  const wordNums = [
-    [/\b(one|ఒక|ఒకటి)\b/g, " 1 "],
-    [/\b(two|రెండు)\b/g, " 2 "],
-    [/\b(three|మూడు)\b/g, " 3 "],
-    [/\b(four|నాలుగు)\b/g, " 4 "],
-    [/\b(five|ఐదు|అయిదు)\b/g, " 5 "],
-    [/\b(six|ఆరు)\b/g, " 6 "],
-    [/\b(seven|ఏడు)\b/g, " 7 "],
-    [/\b(eight|ఎనిమిది)\b/g, " 8 "],
-    [/\b(nine|తొమ్మిది)\b/g, " 9 "],
-    [/\b(ten|పది)\b/g, " 10 "],
-    [/\b(twelve|పన్నెండు)\b/g, " 12 "],
-    [/\b(fifteen|పదిహేను)\b/g, " 15 "],
-    [/\b(twenty|ఇరవై)\b/g, " 20 "],
-    [/\b(twenty\s*five|ఇరవై\s*ఐదు)\b/g, " 25 "],
-    [/\b(thirty|ముప్పై)\b/g, " 30 "],
-    [/\b(forty|నలభై)\b/g, " 40 "],
-    [/\b(fifty|యాభై)\b/g, " 50 "],
-    [/\b(hundred|వంద|నూరు)\b/g, " 100 "],
-    [/\b(two\s*hundred|రెండు\s*వందలు|రెండు\s*వందల)\b/g, " 200 "],
-    [/\b(two\s*fifty|రెండు\s*వందల\s*యాభై)\b/g, " 250 "],
-    [/\b(three\s*hundred|మూడు\s*వందలు|మూడు\s*వందల)\b/g, " 300 "],
-    [/\b(five\s*hundred|ఐదు\s*వందలు|ఐదు\s*వందల)\b/g, " 500 "],
-    [/\b(thousand|వెయ్యి|ఒక\s*వెయ్యి)\b/g, " 1000 "]
-  ];
-  for (const [re, rep] of wordNums) s = s.replace(re, rep);
-  return s.replace(/\s+/g, " ").trim();
-}
-
-function numberNear(text, patterns) {
-  for (const re of patterns) { const m = text.match(re); if (m) { const n = Number(m[1]); if (Number.isFinite(n)) return n; } }
-  return "";
-}
-
 function makePreview() {
-  const raw = $("spoken").value.trim();
-  if (!raw && !uploadedVoiceMeta) { alert("ముందుగా మాట్లాడండి, WhatsApp audio అప్‌లోడ్ చేసి వివరాలు రాయండి, లేదా order details type చేయండి."); return; }
-  const sourceText = raw || (uploadedVoiceMeta ? uploadedVoiceMeta.fileName : "");
-  const t = normalizeSpokenNumbers(sourceText);
+  var raw = byId("spoken").value.trim();
+  if (!raw && !uploadedVoiceMeta) { alert("Please speak, upload a WhatsApp audio file, or type order details first."); return; }
+  var sourceText = raw || (uploadedVoiceMeta ? uploadedVoiceMeta.fileName : "");
+  var t = sourceText.toLowerCase();
 
-  let p = numberNear(t, [
-    /₹\s*(\d+(?:\.\d+)?)/,
-    /(?:ఒక్కొక్కటి|ఒక్కోటి|ప్రతి\s*ఒక్కటి|each|per\s*piece|rate|price|ధర|రేటు)\s*[:=-]?\s*(\d+(?:\.\d+)?)/i,
-    /(\d+(?:\.\d+)?)\s*(?:rupees?|rs\.?|రూపాయలు|రూపాయల|రూ\.?|each|per\s*piece)/i
-  ]);
+  var p = "";
+  var priceMatch = t.match(/(?:\u20b9|rs\.?|rupees?|each|per\s*piece|price|rate)\s*[:=-]?\s*(\d+(?:\.\d+)?)/i) || t.match(/(\d+(?:\.\d+)?)\s*(?:rs\.?|rupees?|each|per\s*piece)/i);
+  if (priceMatch) p = Number(priceMatch[1]);
 
-  let q = numberNear(t, [
-    /(?:qty|quantity|క్వాంటిటీ)\s*[:=]?\s*(\d+)/i,
-    /(\d+)\s*(?:t[\s-]?shirts?|shirts?|jeans?|dresses?|sarees?|pants?|trousers?|pieces?|pcs|పీసులు|పీస్|టీ\s?షర్ట్స్?|షర్ట్స్?|షర్టులు|జీన్స్|డ్రెస్సులు|చీరలు|ప్యాంట్లు)/i,
-    /(\d+)\s*(?:కావాలి|మాత్రం|ఆర్డర్|send|want|need)/i
-  ]);
+  var q = "";
+  var qtyMatch = t.match(/(?:qty|quantity)\s*[:=]?\s*(\d+)/i) || t.match(/(\d+)\s*(?:t[\s-]?shirts?|shirts?|jeans?|dresses?|sarees?|pants?|trousers?|pieces?|pcs|kurtis?)/i);
+  if (qtyMatch) q = Number(qtyMatch[1]);
 
-  const allNums = (t.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => Number.isFinite(n));
-  if (!p && allNums.length >= 1) {
-    const big = allNums.find(n => n >= 50 && n !== q);
-    if (big) p = big;
+  var nums = (t.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(function (n) { return isFinite(n); });
+  if (!p && nums.length >= 1) {
+    for (var i = 0; i < nums.length; i++) { if (nums[i] >= 50 && nums[i] !== q) { p = nums[i]; break; } }
   }
-  if (!q && allNums.length >= 1) {
-    const small = allNums.find(n => n > 0 && n <= 100 && n !== p);
-    if (small) q = small;
+  if (!q && nums.length >= 1) {
+    for (var j = 0; j < nums.length; j++) { if (nums[j] > 0 && nums[j] <= 100 && nums[j] !== p) { q = nums[j]; break; } }
   }
 
-  let product = "";
-  if (/t[\s-]?shirts?|టీ\s?షర్ట్స్?|టీ\s?షర్టు|టీషర్ట్/i.test(t)) product = "T-Shirt";
-  else if (/jeans?|జీన్స్/i.test(t)) product = "Jeans";
-  else if (/shirts?|షర్టు|షర్ట్స్?|షర్టులు/i.test(t)) product = "Shirt";
-  else if (/dress|డ్రెస్|డ్రెస్సులు/i.test(t)) product = "Dress";
-  else if (/saree|శారీ|చీర|చీరలు/i.test(t)) product = "Saree";
-  else if (/pant|trouser|ప్యాంట్|ప్యాంట్లు/i.test(t)) product = "Pant";
-  else if (/kurti|కుర్తీ/i.test(t)) product = "Kurti";
+  var product = "";
+  if (/t[\s-]?shirt/i.test(t)) product = "T-Shirt";
+  else if (/jean/i.test(t)) product = "Jeans";
+  else if (/shirt/i.test(t)) product = "Shirt";
+  else if (/dress/i.test(t)) product = "Dress";
+  else if (/saree/i.test(t)) product = "Saree";
+  else if (/pant|trouser/i.test(t)) product = "Pant";
+  else if (/kurti/i.test(t)) product = "Kurti";
 
-  const colourPairs = [];
-  const colourMap = [
-    ["Red", /(?:(\d+)\s*)?(?:red|రెడ్|ఎరుపు)/i],
-    ["Blue", /(?:(\d+)\s*)?(?:blue|బ్లూ|నీలం)/i],
-    ["Black", /(?:(\d+)\s*)?(?:black|బ్లాక్|నలుపు)/i],
-    ["White", /(?:(\d+)\s*)?(?:white|వైట్|తెలుపు)/i],
-    ["Green", /(?:(\d+)\s*)?(?:green|గ్రీన్|ఆకుపచ్చ)/i],
-    ["Yellow", /(?:(\d+)\s*)?(?:yellow|యెల్లో|పసుపు)/i]
-  ];
-  for (const [label, re] of colourMap) {
-    const m = t.match(re);
-    if (m) colourPairs.push(m[1] ? (m[1] + " " + label) : label);
+  var colours = [];
+  var cols = ["red", "blue", "black", "white", "green", "yellow"];
+  for (var c = 0; c < cols.length; c++) {
+    var col = cols[c];
+    var cm = t.match(new RegExp("(?:(\\d+)\\s*)?" + col, "i"));
+    if (cm) colours.push((cm[1] ? cm[1] + " " : "") + col.charAt(0).toUpperCase() + col.slice(1));
   }
 
-  let size = "";
-  const sizeMatch = sourceText.match(/(?:size|సైజ్|సైజు)\s*[:=-]?\s*(xs|s|m|l|xl|xxl|xxxl|\d{2})\b/i)
-    || sourceText.match(/\b(xs|xxl|xxxl|xl)\b/i)
-    || sourceText.match(/\b([sml])\s*(?:size|సైజ్|సైజు)\b/i);
-  if (sizeMatch) size = sizeMatch[1].toUpperCase();
+  var size = "";
+  var sm = sourceText.match(/\b(?:size\s*[:=-]?\s*)?(xs|xxl|xxxl|xl|s|m|l)\b/i);
+  if (sm) size = sm[1].toUpperCase();
 
-  let delivery = "";
-  const delMatch = sourceText.match(/(?:delivery|డెలివరీ|కావాల్సిన\s*రోజు)\s*[:=-]?\s*([^\n,.]+)/i);
-  if (delMatch) {
-    delivery = delMatch[1].trim();
-  } else if (/రేపు|tomorrow/i.test(sourceText)) {
-    delivery = "Tomorrow";
-  } else if (/ఈరోజు|ఈ\s*రోజు|today/i.test(sourceText)) {
-    delivery = "Today";
-  } else if (/ఎల్లుండి|day\s*after\s*tomorrow/i.test(sourceText)) {
-    delivery = "Day after tomorrow";
-  } else {
-    const dateOnly = sourceText.match(/\b(\d{1,2}\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?)\b/i);
-    if (dateOnly) delivery = dateOnly[1];
-  }
+  var delivery = "";
+  if (/tomorrow/i.test(sourceText)) delivery = "Tomorrow";
+  else if (/today/i.test(sourceText)) delivery = "Today";
 
-  const phoneMatch = sourceText.match(/\b(\d{10})\b/);
-  $("vCustomer").value = $("customerName").value.trim();
-  $("vPhone").value = $("customerPhone").value.trim() || (phoneMatch ? phoneMatch[1] : "");
-  $("product").value = product;
-  $("qty").value = q;
-  $("price").value = p;
-  $("colour").value = colourPairs.join(", ");
-  $("size").value = size;
-  $("delivery").value = delivery;
-  $("verifiedCheckbox").checked = false;
+  var phoneMatch = sourceText.match(/\b(\d{10})\b/);
+  byId("vCustomer").value = byId("customerName").value.trim();
+  byId("vPhone").value = byId("customerPhone").value.trim() || (phoneMatch ? phoneMatch[1] : "");
+  byId("product").value = product;
+  byId("qty").value = q;
+  byId("price").value = p;
+  byId("colour").value = colours.join(", ");
+  byId("size").value = size;
+  byId("delivery").value = delivery;
+  byId("verifiedCheckbox").checked = false;
 
-  const foundCount = [product, q, p, colourPairs.length ? 1 : "", size, delivery].filter(Boolean).length;
-  $("extractionSummary").textContent = "AI Extraction: " + foundCount + "/6 order fields detected" + (uploadedVoiceMeta ? " · WhatsApp audio attached (" + uploadedVoiceMeta.fileName + ")" : "") + ".";
+  var found = [product, q, p, colours.length ? 1 : "", size, delivery].filter(Boolean).length;
+  byId("extractionSummary").textContent = "AI Extraction: " + found + "/6 order fields detected" + (uploadedVoiceMeta ? " · Audio: " + uploadedVoiceMeta.fileName : "") + ".";
 
-  $("previewPanel").classList.remove("hidden");
+  byId("previewPanel").classList.remove("hidden");
   updateTotal();
-  $("previewPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  byId("previewPanel").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function updateTotal() {
-  const q = Number($("qty").value) || 0, p = Number($("price").value) || 0;
-  $("total").textContent = "Total: ₹" + (q * p).toLocaleString("en-IN");
+  var q = Number(byId("qty").value) || 0, p = Number(byId("price").value) || 0;
+  byId("total").textContent = "Total: \u20b9" + (q * p).toLocaleString("en-IN");
 }
-["qty", "price"].forEach(id => $(id).addEventListener("input", updateTotal));
+byId("qty").addEventListener("input", updateTotal);
+byId("price").addEventListener("input", updateTotal);
 
 function upsertCustomerRecord(name, phone, orderTotal) {
-  const cleanName = (name || "").trim();
-  const cleanPhone = (phone || "").trim();
+  var cleanName = (name || "").trim();
+  var cleanPhone = (phone || "").trim();
   if (!cleanName && !cleanPhone) return;
-  const key = (cleanName || cleanPhone).toLowerCase();
-  const customers = JSON.parse(localStorage.getItem("nivoraCustomers") || "[]");
-  const idx = customers.findIndex(c => (c.name || "").toLowerCase() === key || (cleanPhone && c.phone === cleanPhone));
+  var key = (cleanName || cleanPhone).toLowerCase();
+  var customers = JSON.parse(localStorage.getItem("nivoraCustomers") || "[]");
+  var idx = -1;
+  for (var i = 0; i < customers.length; i++) {
+    if (((customers[i].name || "").toLowerCase() === key) || (cleanPhone && customers[i].phone === cleanPhone)) { idx = i; break; }
+  }
   if (idx > -1) {
     customers[idx].name = cleanName || customers[idx].name;
     customers[idx].phone = cleanPhone || customers[idx].phone;
@@ -398,7 +340,7 @@ function upsertCustomerRecord(name, phone, orderTotal) {
   } else {
     customers.unshift({
       id: "CU-" + Date.now().toString().slice(-6),
-      name: cleanName || "WhatsApp Customer",
+      name: cleanName || "Customer",
       phone: cleanPhone,
       ordersCount: 1,
       totalSpent: Number(orderTotal) || 0
@@ -408,13 +350,73 @@ function upsertCustomerRecord(name, phone, orderTotal) {
 }
 
 function saveOrder() {
-  const product = $("product").value.trim(), qty = Number($("qty").value), price = Number($("price").value);
-  if (!product || !qty || !price) { alert("Product, quantity and price are required. Please check them."); return; }
-  if (!$("verifiedCheckbox").checked) { alert("Please tick the verification checkbox after checking extracted details."); return; }
+  var product = byId("product").value.trim(), qty = Number(byId("qty").value), price = Number(byId("price").value);
+  if (!product || !qty || !price) { alert("Product, quantity and price are required."); return; }
+  if (!byId("verifiedCheckbox").checked) { alert("Please tick the verification checkbox first."); return; }
 
-  const custName = $("vCustomer").value.trim() || $("customerName").value.trim() || "Walk-in / Voice";
-  const custPhone = $("vPhone").value.trim() || $("customerPhone").value.trim();
-  const total = qty * price;
+  var custName = byId("vCustomer").value.trim() || byId("customerName").value.trim() || "Walk-in / Voice";
+  var custPhone = byId("vPhone").value.trim() || byId("customerPhone").value.trim();
+  var total = qty * price;
 
-  const orders = JSON.parse(localStorage.getItem("vaaniOrders") || "[]");
-  
+  var orders = JSON.parse(localStorage.getItem("vaaniOrders") || "[]");
+  orders.unshift({
+    id: "NO-" + Date.now().toString().slice(-7),
+    date: new Date().toLocaleString(),
+    customer: custName,
+    phone: custPhone,
+    product: product, qty: qty, price: price,
+    colour: byId("colour").value.trim(),
+    size: byId("size").value.trim(),
+    delivery: byId("delivery").value.trim(),
+    status: byId("status").value || "Pending",
+    voiceNoteFile: uploadedVoiceMeta ? uploadedVoiceMeta.fileName : "",
+    rawText: byId("spoken").value.trim(),
+    verified: true,
+    total: total
+  });
+  localStorage.setItem("vaaniOrders", JSON.stringify(orders));
+  upsertCustomerRecord(custName, custPhone, total);
+
+  byId("spoken").value = "";
+  byId("customerName").value = "";
+  byId("customerPhone").value = "";
+  byId("waAudioInput").value = "";
+  uploadedVoiceMeta = null;
+  byId("waAudioInfo").classList.add("hidden");
+  byId("waAudioPlayer").classList.add("hidden");
+  byId("previewPanel").classList.add("hidden");
+  alert("Order saved.");
+  showPage("history");
+}
+
+function startEditOrder(id) { editingOrderId = id; renderOrders(); }
+function cancelEditOrder() { editingOrderId = null; renderOrders(); }
+
+function saveEditedOrder(id) {
+  var product = byId("edit-product-" + id).value.trim();
+  var qty = Number(byId("edit-qty-" + id).value);
+  var price = Number(byId("edit-price-" + id).value);
+  if (!product || !qty || !price) { alert("Product, quantity and price are required."); return; }
+  var orders = JSON.parse(localStorage.getItem("vaaniOrders") || "[]");
+  for (var i = 0; i < orders.length; i++) {
+    if (orders[i].id === id) {
+      orders[i].customer = byId("edit-cust-" + id).value.trim() || orders[i].customer || "Walk-in / Voice";
+      orders[i].phone = byId("edit-phone-" + id).value.trim();
+      orders[i].product = product;
+      orders[i].qty = qty;
+      orders[i].price = price;
+      orders[i].colour = byId("edit-colour-" + id).value.trim();
+      orders[i].size = byId("edit-size-" + id).value.trim();
+      orders[i].delivery = byId("edit-delivery-" + id).value.trim();
+      orders[i].status = byId("edit-status-" + id).value || "Pending";
+      orders[i].total = qty * price;
+      break;
+    }
+  }
+  localStorage.setItem("vaaniOrders", JSON.stringify(orders));
+  editingOrderId = null;
+  renderOrders();
+}
+
+function updateOrderStatus(id, newStatus) {
+  var orders = JSON.parse(localStorage.getItem("vaaniOrders") || "[]")
